@@ -1,0 +1,66 @@
+CREATE DATABASE clinica_veterinaria
+character set utf8mb4
+collate utf8mb4_general_ci;
+
+use clinica_veterinaria;
+
+CREATE TABLE veterinario(
+	id_veterinario int primary key auto_increment,
+    crmv_digitos varchar(6) not null,
+    crmv_sigla char(2) not null,
+    unique (crmv_digitos, crmv_sigla), -- CRMV ex: 4444/PR 
+    nome varchar(150) not null,
+    salario decimal(10,2) not null,
+    data_adm date not null,
+    email varchar(150) unique
+);
+
+create table tipo_animal(
+	id_tipo int primary key auto_increment,
+    nome_tipo varchar(100) not null unique
+);
+
+create table cliente(
+	id_cliente int primary key auto_increment,
+    CPF char(11) not null unique,
+    nome_completo varchar(150) not null,
+    CEP char(8) not null,
+    logradouro varchar(150) not null,
+    numero_residencial varchar(6) not null,
+    bairro varchar(100) not null,
+	telefone char(11) not null unique,
+    email varchar(100) not null
+);
+
+create table animal(
+    id_animal int primary key auto_increment,
+    id_dono int, 
+    id_tipo int,
+    nome varchar(100) not null,
+    especie varchar(100) not null,
+    raca varchar(100) not null,
+    peso decimal(6,2) not null,
+    idade int not null,
+	foreign key(id_dono) references cliente(id_cliente)
+    on delete cascade on update cascade,
+    foreign key(id_tipo) references tipo_animal(id_tipo)
+    on delete set null on update cascade
+);
+
+create table consulta(
+	id_consulta int primary key auto_increment,
+    id_veterinario int,
+    id_animal int,
+    data_hora datetime not null,
+    motivo_consulta varchar(300) not null,
+    orientacao_pos_consulta varchar(300) not null,
+	foreign key(id_veterinario) references veterinario(id_veterinario)
+    on delete cascade on update cascade,
+    foreign key(id_animal) references animal(id_animal)
+    on delete cascade on update cascade
+);
+
+
+
+
+

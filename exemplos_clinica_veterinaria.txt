@@ -1,0 +1,57 @@
+use veterinario 2;
+
+-- enunciado 1 sobre banco de dados de veterinarios
+
+-- select com condições (Where)
+-- update e delete
+-- alter table -- 
+-- Operador lógicos - AND, OR ou NOT
+-- Operadores relacionais - <, >, =, <> e !=, <= e >=
+
+-- Selecionar tudo da tabela
+select * from veterinario;
+
+select nome, salario, data_adm from veterinario
+where salario > 10000;
+
+select nome, especie, raca from animal
+where especie = 'Cachorro' or especie = 'Gato'
+;
+
+select nome, especie, raca from animal
+where especie = 'Gato' and raca = 'Siames'
+;
+
+select nome, especie, raca from animal
+where especie <> 'Cachorro';
+
+-- update
+select * from veterinario;
+
+update veterinario set nome = 'Anna Paulla'
+where id_veterinario = 1;
+
+
+-- safe update
+set sql_safe_updates = 1;
+
+start transaction
+	update veterinario set nome = 'Teste hehe';
+	select * from veterinario;
+rollback;
+
+-- DELETE
+select * from animnal;
+select * from animal where id_tipo = 3;
+
+delete from tipo_animal where id_tipo = 3;
+
+
+
+-- alter table
+alter table veterinario
+add column telefone char(11) unique;
+select * from veterinario;
+
+alter table veterinario
+drop column telefone;
